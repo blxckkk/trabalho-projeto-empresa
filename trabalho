@@ -1,0 +1,62 @@
+CREATE TABLE Projeto (
+    id_projeto INT PRIMARY KEY,
+    nome_projeto VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Tarefa (
+    id_tarefa INT PRIMARY KEY,
+    descricao VARCHAR(255) NOT NULL,
+    id_projeto INT,
+    FOREIGN KEY (id_projeto) REFERENCES Projeto(id_projeto)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+INSERT INTO Projeto (id_projeto, nome_projeto) VALUES
+(1, 'Sistema de Vendas Online'),
+(2, 'App Mobile de Delivery'),
+(3, 'Portal RH'),
+(4, 'Sistema Financeiro'),
+(5, 'Plataforma E-learning');
+
+INSERT INTO Tarefa (id_tarefa, descricao, id_projeto) VALUES
+(1, 'Modulo de login e senha', 1),
+(2, 'Carrinho de compras', 1),
+(3, 'Gateway de pagamento', 2),
+(4, 'Cadastro funcionarios', 3),
+(5, 'Relatorio ponto eletronico', 3);
+
+SELECT * FROM Projeto;
+
+SELECT t.id_tarefa, t.descricao, t.id_projeto, p.nome_projeto
+FROM Tarefa t
+INNER JOIN Projeto p ON t.id_projeto = p.id_projeto
+ORDER BY t.id_projeto;
+
+SELECT 'Tarefas do projeto 1' as info;
+SELECT * FROM Tarefa WHERE id_projeto = 1;
+
+SELECT COUNT(*) as total_tarefas FROM Tarefa;
+
+DELETE FROM Projeto WHERE id_projeto = 1;
+
+SELECT 'Projetos apos exclusao' as info;
+SELECT * FROM Projeto;
+
+SELECT 'Tarefas apos exclusao' as info;
+SELECT t.*, p.nome_projeto
+FROM Tarefa t
+JOIN Projeto p ON t.id_projeto = p.id_projeto;
+
+SELECT COUNT(*) as total_tarefas_restantes FROM Tarefa;
+
+SELECT 'Antes update - projeto 2' as info;
+SELECT * FROM Tarefa WHERE id_projeto = 2;
+
+UPDATE Projeto SET id_projeto = 10 WHERE id_projeto = 2;
+
+SELECT 'Depois update - projeto 10' as info;
+SELECT * FROM Tarefa WHERE id_projeto = 10;
+
+SELECT * FROM Projeto ORDER BY id_projeto;
+SELECT * FROM Tarefa ORDER BY id_projeto;
